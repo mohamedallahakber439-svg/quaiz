@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d20">
+    <title>امتحان مقرر التربية | قسم تكنولوجيا التعليم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginScreen" class="screen login-screen">
+        <div class="login-card">
+            <div class="top-accent"></div>
+
+            <div class="brand-row">
+                <div class="brand-logo">🎓</div>
+                <div class="brand-copy">
+                    <span>منصة الاختبارات الإلكترونية</span>
+                    <small>قسم تكنولوجيا التعليم</small>
+                </div>
+            </div>
+
+            <div class="login-intro">
+                <span class="eyebrow">اختبر معلوماتك</span>
+                <h1>امتحان مقرر التربية</h1>
+                <p>الفرقة الأولى <i>•</i> كلية التربية النوعية</p>
+            </div>
+
+            <div class="login-separator"></div>
+
+            <label class="field-label" for="studentName">
+                اسم الطالب بالكامل
+            </label>
+
+            <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="اكتب اسمك هنا..."
+                    autocomplete="name"
+                >
+            </div>
+
+            <p id="nameError" class="error"></p>
+
+            <button id="startBtn" class="main-btn start-btn">
+                <span>ابدأ الامتحان</span>
+                <span class="btn-arrow">←</span>
+            </button>
+
+            <div class="exam-summary">
+                <div class="summary-icon">📝</div>
+                <div>
+                    <strong>30 سؤالاً</strong>
+                    <span>صح وخطأ واختيار من متعدد</span>
+                </div>
+                <span class="summary-tag">الفرقة الأولى</span>
+            </div>
+
+            <footer class="login-footer">
+                بالتوفيق والنجاح لجميع الطلاب
+            </footer>
+        </div>
+    </section>
+
+    <!-- شاشة الامتحان -->
+    <section id="examScreen" class="screen exam-screen hidden">
+
+        <header class="top-bar">
+            <div class="header-brand">
+                <div class="mini-logo">🎓</div>
+                <div>
+                    <h2>امتحان مقرر التربية</h2>
+                    <p id="welcomeName">أهلاً بك</p>
+                </div>
+            </div>
+
+            <div class="question-counter" id="questionCounter">
+                السؤال 1 من 30
+            </div>
+        </header>
+
+        <main class="exam-card">
+
+            <div class="progress-info">
+                <span>تقدم الامتحان</span>
+                <strong id="progressPercent">3%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="question-meta">
+                <span class="question-type" id="questionType">
+                    صح وخطأ
+                </span>
+                <span class="question-number" id="questionNumber">
+                    01
+                </span>
+            </div>
+
+            <h3 id="questionText"></h3>
+
+            <div id="optionsContainer" class="options"></div>
+
+            <div class="navigation">
+                <button id="prevBtn" class="secondary-btn">
+                    السابق ❮
+                </button>
+
+                <button id="nextBtn" class="main-btn">
+                    التالي ❯
+                </button>
+            </div>
+
+            <div class="finish-area">
+                <button id="finishBtn" class="finish-btn">
+                    إنهاء وتسليم الامتحان
+                </button>
+            </div>
+
+        </main>
+
+        <p class="page-note">
+            تأكد من مراجعة إجاباتك قبل تسليم الامتحان.
+        </p>
+
+    </section>
+
+    <!-- شاشة النتيجة -->
+    <section id="resultScreen" class="screen result-screen hidden">
+
+        <div class="result-card">
+            <div class="result-icon">🏆</div>
+
+            <span class="eyebrow">اكتمل الاختبار</span>
+            <h1>انتهى الامتحان!</h1>
+
+            <p id="resultName"></p>
+
+            <div class="score-circle">
+                <strong id="score">0 / 30</strong>
+                <span>الدرجة النهائية</span>
+            </div>
+
+            <div class="result-details">
+                <div>
+                    <strong id="correctCount">0</strong>
+                    <span>إجابات صحيحة</span>
+                </div>
+
+                <div>
+                    <strong id="wrongCount">0</strong>
+                    <span>إجابات خاطئة</span>
+                </div>
+
+                <div>
+                    <strong id="percentage">0%</strong>
+                    <span>النسبة المئوية</span>
+                </div>
+            </div>
+
+            <button id="reviewBtn" class="main-btn review-btn">
+                مراجعة الإجابات
+            </button>
+        </div>
+
+        <div id="reviewContainer" class="review-container hidden">
+            <h2>مراجعة إجابات الامتحان</h2>
+            <p class="review-subtitle">
+                راجع إجابتك والإجابة الصحيحة والتفسير.
+            </p>
+            <div id="reviewQuestions"></div>
+        </div>
+
+    </section>
+
+    <!-- نافذة تأكيد التسليم -->
+    <div id="confirmModal" class="modal hidden">
+
+        <div class="modal-card">
+            <div class="modal-symbol">?</div>
+
+            <h2 id="modalTitle">تسليم الامتحان؟</h2>
+
+            <p id="modalMessage">
+                هل أنت متأكد أنك تريد تسليم إجاباتك؟
+            </p>
+
+            <div class="modal-buttons">
+                <button id="cancelFinish" class="secondary-btn">
+                    مراجعة الامتحان
+                </button>
+
+                <button id="confirmFinish" class="finish-btn">
+                    تأكيد التسليم
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
